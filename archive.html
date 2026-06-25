@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<!-- ▼ REPLACE per context: description + <title> (this demo: the Music category) ▼ -->
+<meta name="description" content="Music — every WOTKNOT dispatch on the records we return to and the sounds shaping culture."/>
+<title>Music — WOTKNOT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ════════ ARCHIVE (universal post listing) · page-specific ════════ */
+.archive{max-width:80rem;margin:0 auto;padding:clamp(7rem,15vh,10rem) var(--gutter) var(--fab-safe);}
+
+/* Pillar label colours — brighter variants tuned for legibility on dark */
+[data-p="music"]{--pill:#ff5468;}
+[data-p="art"]{--pill:#b6ff3c;}
+[data-p="fashion"]{--pill:#e3c48f;}
+[data-p="lifestyle"]{--pill:#7ba3ff;}
+
+/* Header — the only part that changes between archive contexts */
+.ar-head{margin-bottom:clamp(2.25rem,5vw,3.25rem);}
+.ar-head__kind{display:block;margin-bottom:clamp(.9rem,2vw,1.2rem);color:var(--orange);}
+.ar-head h1{font-family:var(--heading-font);font-weight:300;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.0;letter-spacing:-0.035em;margin:0 0 clamp(.9rem,2vw,1.25rem);text-wrap:balance;}
+.ar-head h1 em{font-family:var(--serif);font-style:italic;font-weight:400;}
+.ar-head__desc{margin:0 0 1rem;color:var(--paper-dim);font-size:clamp(1.02rem,1.2vw,1.18rem);line-height:1.6;max-width:58ch;text-wrap:pretty;}
+.ar-head__count{margin:0;font-family:var(--mono);font-size:var(--t-tiny);text-transform:uppercase;letter-spacing:.2em;color:var(--muted);}
+
+/* Grid of cards — sharp edges, no rounded media */
+.ar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:clamp(1.75rem,3.5vw,3rem) clamp(1.5rem,3vw,2.5rem);}
+.ar-card{display:flex;flex-direction:column;}
+.ar-card[hidden]{display:none;}
+.ar-card__media{aspect-ratio:3/2;overflow:hidden;margin-bottom:clamp(.9rem,1.5vw,1.1rem);background:#15151b;}
+.ar-card__img{width:100%;height:100%;background-size:cover;background-position:center;filter:grayscale(100%) brightness(0.7) contrast(1.06);transition:filter .6s var(--ease-editorial),transform .7s var(--ease-out);}
+@media(hover:hover) and (pointer:fine){.ar-card:hover .ar-card__img{filter:grayscale(0%) brightness(0.9);transform:scale(1.05);}}
+.ar-card__cat{font-family:var(--mono);font-size:var(--t-tiny);text-transform:uppercase;letter-spacing:.18em;color:var(--pill,var(--paper-dim));}
+.ar-card__title{font-family:var(--heading-font);font-weight:400;font-size:clamp(1.22rem,1.8vw,1.5rem);letter-spacing:-0.02em;line-height:1.2;color:var(--paper);margin:.55rem 0 .45rem;transition:color .3s var(--ease-out);}
+@media(hover:hover) and (pointer:fine){.ar-card:hover .ar-card__title{color:var(--pill,var(--paper));}}
+.ar-card__excerpt{margin:0;color:var(--paper-dim);font-size:.95rem;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ar-card__meta{margin-top:.7rem;font-family:var(--mono);font-size:var(--t-tiny);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+
+/* Empty state (search with no results) */
+.ar-empty{display:none;text-align:center;padding:clamp(3rem,8vw,5rem) 0;}
+.ar-empty.show{display:block;}
+.ar-empty h2{font-family:var(--heading-font);font-weight:300;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-0.025em;color:var(--paper);margin:0 0 .75rem;}
+.ar-empty h2 em{font-family:var(--serif);font-style:italic;}
+.ar-empty p{margin:0 auto 1.75rem;color:var(--paper-dim);max-width:42ch;line-height:1.6;}
+
+/* Pagination */
+.ar-pager{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;margin-top:clamp(3rem,6vw,4.5rem);font-family:var(--mono);font-size:var(--t-tiny);letter-spacing:.08em;}
+.ar-pager a,.ar-pager span{display:grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .7rem;color:var(--paper-dim);transition:background .3s var(--ease-out),color .3s var(--ease-out);}
+@media(hover:hover) and (pointer:fine){.ar-pager a:hover{color:var(--paper);background:rgba(244,239,230,0.06);}}
+.ar-pager .is-active{color:var(--ink);background:var(--paper);}
+.ar-pager .is-active:hover{background:var(--paper);}
+.ar-pager .ar-pager__ellipsis{color:var(--muted);}
+.ar-pager .is-disabled{opacity:.35;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ════════ SHARED HEADER ════════ -->
+<header class="site-nav">
+  <a class="site-nav__brand" href="index.html" aria-label="WOTKNOT — home">WOTKNOT</a>
+  <div class="site-nav__right">
+    <button class="dotmenu" data-dotmenu aria-label="Open menu" aria-expanded="false" aria-controls="sm-panel">
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════ SHARED STAGGERED MENU ════════ -->
+<div class="staggered-menu" data-staggered-menu>
+  <div class="sm-prelayers" aria-hidden="true">
+    <div class="sm-prelayer" style="background:#17171c"></div>
+    <div class="sm-prelayer" style="background:#0e0e12"></div>
+  </div>
+  <aside class="sm-panel" id="sm-panel" aria-label="Menu" aria-hidden="true">
+    <div class="sm-panel-inner">
+      <ul class="sm-panel-list" role="list" data-numbering>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="index.html"><span class="sm-panel-itemLabel">Home</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="archive.html"><span class="sm-panel-itemLabel">Magazine</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="about.html"><span class="sm-panel-itemLabel">About</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="contact.html"><span class="sm-panel-itemLabel">Contact</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="#subscribe"><span class="sm-panel-itemLabel">Subscribe</span></a></li>
+      </ul>
+      <div class="sm-socials">
+        <h3 class="sm-socials-title">Socials</h3>
+        <ul class="sm-socials-list" role="list">
+          <li><a class="sm-socials-link" href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="sm-socials-link" href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a class="sm-socials-link" href="#">TikTok</a></li>
+          <li><a class="sm-socials-link" href="#">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ════════ ARCHIVE ════════
+     Dynamic single-context listing. The page renders ONE context at a time;
+     the back end fills the .ar-head block + the grid with that context's
+     latest posts. Only the header changes between contexts:
+       • Category     kind="Category"        title="Music"          desc=category description
+       • Tag          kind="Tagged"          title="#afrobeats"     desc=tag description
+       • Search       kind="Search results"  title="“silence”"      desc="N results for …"
+       • Author       kind="Written by"      title="Amara Nwosu"    desc=author bio
+       • Date         kind="Archive"         title="October 2024"
+       • Blog / type  kind="The Journal"     title="Dispatches"     (mixed categories)
+     The card category label stays (useful for blog/search/author, where the
+     posts span pillars). Grid is newest-first; pagination loads older pages. -->
+<main class="archive">
+
+  <!-- ▼ DYNAMIC HEADER — set per context (this demo: the Music category) ▼ -->
+  <header class="ar-head">
+    <span class="eyebrow ar-head__kind" data-archive-kind>Category</span>
+    <h1 data-archive-title>Music</h1>
+    <p class="ar-head__desc" data-archive-desc>The pulse — what we play, who we listen to, and the records we return to. Every dispatch filed under Music, newest first.</p>
+    <p class="ar-head__count" data-archive-count>32 dispatches</p>
+  </header>
+
+  <!-- Grid — latest posts for this context, newest first -->
+  <div class="ar-grid" data-grid>
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/tems.png');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">The Voice That Redefined a Generation</h3>
+      <p class="ar-card__excerpt">How Tems turned a whisper into a movement, and Afrobeats into something eternal.</p>
+      <p class="ar-card__meta">Tunde Bello · Oct 18 · 9 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/doja.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">Pop's Restless Shape-Shifter</h3>
+      <p class="ar-card__excerpt">Doja Cat refuses to sit still — and the charts have stopped trying to keep up.</p>
+      <p class="ar-card__meta">Lena Park · Oct 12 · 7 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/skepta.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">Konnichiwa, Again</h3>
+      <p class="ar-card__excerpt">North London's grime architect on returning to the booth, and what's changed.</p>
+      <p class="ar-card__meta">Ada Okafor · Oct 5 · 10 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/asa.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">Afrofolk's Quiet Revolution</h3>
+      <p class="ar-card__excerpt">Aṣa redefines the space between tradition and soul, one restrained line at a time.</p>
+      <p class="ar-card__meta">Tunde Bello · Sep 28 · 8 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/bree.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">Hyper-Pop, Worn Loud</h3>
+      <p class="ar-card__excerpt">Bree Runway builds the future of British pop in neon and unbothered noise.</p>
+      <p class="ar-card__meta">Lena Park · Sep 20 · 6 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/sza.png');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">On Solitude and Desire</h3>
+      <p class="ar-card__excerpt">SZA on ceremony, stillness, and the quiet architecture of wanting.</p>
+      <p class="ar-card__meta">Amara Nwosu · Sep 14 · 11 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/london-office.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">Garage Revival: London After Midnight</h3>
+      <p class="ar-card__excerpt">In the basements off the high road, UK garage is being reborn for a new decade.</p>
+      <p class="ar-card__meta">Ada Okafor · Sep 7 · 9 min</p>
+    </a>
+
+    <a class="ar-card" data-p="music" href="post.html">
+      <div class="ar-card__media"><div class="ar-card__img" style="background-image:url('assets/img/lagos.jpg');"></div></div>
+      <span class="ar-card__cat">Music</span>
+      <h3 class="ar-card__title">The Neon Renaissance: Eko Atlantic</h3>
+      <p class="ar-card__excerpt">After dark, Lagos' newest district becomes a stage for a generation's sound.</p>
+      <p class="ar-card__meta">Tunde Bello · Aug 30 · 8 min</p>
+    </a>
+  </div>
+
+  <!-- Empty state — render this instead of the grid when a context has no posts
+       (e.g. a search with no results). Add class "show" to display it. -->
+  <div class="ar-empty" data-empty>
+    <h2>Nothing here <em>yet</em>.</h2>
+    <p>There are no dispatches in this archive right now. Browse the latest from the journal instead.</p>
+    <a class="btn btn--ghost" href="index.html#magazine">Explore the magazine</a>
+  </div>
+
+  <!-- Pagination -->
+  <nav class="ar-pager" aria-label="Pagination">
+    <span class="is-disabled" aria-disabled="true">Prev</span>
+    <a class="is-active" href="#" aria-current="page">1</a>
+    <a href="#">2</a>
+    <a href="#">3</a>
+    <span class="ar-pager__ellipsis">…</span>
+    <a href="#">6</a>
+    <a href="#">Next</a>
+  </nav>
+
+</main>
+
+<!-- ════════ SHARED FOOTER ════════ -->
+<footer id="subscribe" class="footer">
+  <div class="footer__head">
+    <h2>Receive every <em>dispatch</em>.<br/>Four times a year.</h2>
+    <form class="footer__form" onsubmit="event.preventDefault();">
+      <input type="email" placeholder="your@email — for the dispatch" aria-label="Email address">
+      <button type="submit">Subscribe →</button>
+    </form>
+  </div>
+  <div class="footer__cols">
+    <div>
+      <h4>The Magazine</h4>
+      <p class="blurb">A celebration of the four pillars that shape culture and inspire everyday living: Music, Art, Fashion, Lifestyle.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="archive.html">Magazine</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="page.html">Privacy Policy</a></li>
+        <li><a href="page.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener">YouTube ↗</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div>© <span data-year>2026</span> WOTKNOT Magazine</div>
+    <div class="center">Printed quietly · Lagos / London / Houston</div>
+    <div class="right">Music · Art · Fashion · Lifestyle</div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">WOTKNOT</div>
+</footer>
+
+<!-- ════════ SOCIAL FAB ════════ -->
+<div class="social-fab" data-social-fab>
+  <button class="social-fab__btn" data-social-toggle aria-label="Show socials" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <ul class="social-fab__list">
+    <li><a href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4v9.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.5 2.5 2 4 4.5 4.2"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M7.5 10c3-.8 6-.5 8.5 1M8 13c2.4-.6 4.8-.3 6.8 1M8.5 15.6c1.8-.4 3.6-.2 5.2.8"/></svg>
+    </a></li>
+  </ul>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

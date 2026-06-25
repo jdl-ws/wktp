@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<!-- ▼▼ REPLACE per page: description ▼▼ -->
+<meta name="description" content="A WOTKNOT page."/>
+<!-- ▼▼ REPLACE per page: <title> ▼▼ -->
+<title>Page Title — WOTKNOT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ════════ PAGE (reusable long-form document) · page-specific ════════ */
+.page{padding:clamp(7rem,15vh,10rem) var(--gutter) var(--fab-safe);}
+.page-wrap{max-width:44rem;margin:0 auto;}
+
+/* Document header */
+.page-head{margin-bottom:clamp(2.25rem,5vw,3.25rem);padding-bottom:clamp(1.5rem,3vw,2rem);border-bottom:1px solid var(--rule);}
+.page-head__kicker{display:block;margin-bottom:clamp(.9rem,2vw,1.2rem);color:var(--orange);}
+.page-head h1{font-family:var(--heading-font);font-weight:300;font-size:clamp(2.3rem,6vw,3.9rem);line-height:1.04;letter-spacing:-0.035em;margin:0 0 clamp(.8rem,2vw,1.1rem);text-wrap:balance;}
+.page-head h1 em{font-family:var(--serif);font-style:italic;font-weight:400;}
+.page-head__meta{font-family:var(--mono);font-size:var(--t-tiny);text-transform:uppercase;letter-spacing:.18em;color:var(--muted);}
+
+/* Prose — styles ANY content dropped into .prose so swapped pages look right */
+.prose{color:var(--paper-dim);font-size:clamp(1.02rem,1.2vw,1.15rem);line-height:1.75;text-wrap:pretty;}
+.prose > * + *{margin-top:1.4em;}
+.prose p{margin:0;max-width:72ch;}
+.prose .lead{font-size:clamp(1.18rem,1.6vw,1.4rem);line-height:1.6;color:var(--paper);}
+.prose h2{font-family:var(--heading-font);font-weight:400;color:var(--paper);font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-0.025em;line-height:1.2;margin-top:2.3em;}
+.prose h3{font-family:var(--heading-font);font-weight:500;color:var(--paper);font-size:clamp(1.15rem,1.8vw,1.4rem);letter-spacing:-0.02em;line-height:1.3;margin-top:1.9em;}
+.prose h2 + *,.prose h3 + *{margin-top:.7em;}
+.prose a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .3s var(--ease-out);}
+.prose a:hover{color:var(--orange);}
+.prose strong{color:var(--paper);font-weight:600;}
+.prose em{font-style:italic;}
+.prose ul,.prose ol{margin:0;padding-left:1.35em;display:flex;flex-direction:column;gap:.6em;max-width:70ch;}
+.prose li{padding-left:.3em;}
+.prose li::marker{color:var(--muted);}
+.prose ul li::marker{color:var(--orange);}
+.prose blockquote{margin:0;font-family:var(--serif);font-style:italic;color:var(--paper);font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.45;}
+.prose blockquote p{max-width:none;}
+.prose hr{border:none;border-top:1px solid var(--rule);margin:2.3em 0;}
+.prose code{font-family:var(--mono);font-size:.88em;background:rgba(244,239,230,0.06);padding:.15em .4em;border-radius:3px;color:var(--paper);}
+.prose figure{margin:0;}
+.prose figcaption{margin-top:.6em;font-family:var(--mono);font-size:var(--t-tiny);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ════════ SHARED HEADER ════════ -->
+<header class="site-nav">
+  <a class="site-nav__brand" href="index.html" aria-label="WOTKNOT — home">WOTKNOT</a>
+  <div class="site-nav__right">
+    <button class="dotmenu" data-dotmenu aria-label="Open menu" aria-expanded="false" aria-controls="sm-panel">
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+      <span class="d"></span><span class="d"></span><span class="d"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════ SHARED STAGGERED MENU ════════ -->
+<div class="staggered-menu" data-staggered-menu>
+  <div class="sm-prelayers" aria-hidden="true">
+    <div class="sm-prelayer" style="background:#17171c"></div>
+    <div class="sm-prelayer" style="background:#0e0e12"></div>
+  </div>
+  <aside class="sm-panel" id="sm-panel" aria-label="Menu" aria-hidden="true">
+    <div class="sm-panel-inner">
+      <ul class="sm-panel-list" role="list" data-numbering>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="index.html"><span class="sm-panel-itemLabel">Home</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="archive.html"><span class="sm-panel-itemLabel">Magazine</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="about.html"><span class="sm-panel-itemLabel">About</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="contact.html"><span class="sm-panel-itemLabel">Contact</span></a></li>
+        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="#subscribe"><span class="sm-panel-itemLabel">Subscribe</span></a></li>
+      </ul>
+      <div class="sm-socials">
+        <h3 class="sm-socials-title">Socials</h3>
+        <ul class="sm-socials-list" role="list">
+          <li><a class="sm-socials-link" href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="sm-socials-link" href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a class="sm-socials-link" href="#">TikTok</a></li>
+          <li><a class="sm-socials-link" href="#">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ════════ PAGE BODY ════════
+     To make a new page (Privacy, DMCA, Terms…): copy this file, then edit
+     only (1) <title> + meta above, (2) the kicker, (3) [data-page-title],
+     (4) [data-page-updated], and (5) everything inside .prose [data-page-content].
+     The .prose styles handle h2/h3, p, ul/ol, blockquote, a, hr, code, figure. -->
+<main class="page">
+  <div class="page-wrap">
+
+    <header class="page-head">
+      <span class="eyebrow page-head__kicker">WOTKNOT · Page</span>
+      <h1 data-page-title>Page Title</h1>
+      <p class="page-head__meta" data-page-updated>Last updated · June 2026</p>
+    </header>
+
+    <div class="prose" data-page-content>
+      <p class="lead">This is the reusable page template. Replace the title above and the body below — the header, navigation, footer, and styling stay identical on every page built from it.</p>
+
+      <p>Drop in plain HTML and it inherits the editorial reading style automatically: comfortable measure, generous line-height, and a clear hierarchy between sections. Use it for legal and informational pages such as a Privacy Policy, DMCA notice, Terms &amp; Conditions, or an editorial standards page.</p>
+
+      <h2>A section heading</h2>
+      <p>Body copy sits in paragraphs like this one, capped at a readable line length so the eye never loses its place. Inline emphasis can be <strong>bold</strong> or <em>italic</em>, and <a href="#">links</a> carry a quiet orange underline that brightens on hover.</p>
+
+      <p>When a point needs a list, an unordered list reads cleanly:</p>
+      <ul>
+        <li>Each item gets room to breathe.</li>
+        <li>Markers use the brand accent for a subtle editorial cue.</li>
+        <li>Nested emphasis and <a href="#">links</a> still work inside items.</li>
+      </ul>
+
+      <p>And where order matters, a numbered list keeps the sequence explicit:</p>
+      <ol>
+        <li>State the purpose of the page.</li>
+        <li>Lay out the terms or policy in plain language.</li>
+        <li>Tell the reader how to get in touch.</li>
+      </ol>
+
+      <h3>A sub-heading</h3>
+      <p>Sub-headings break a long section into scannable parts without competing with the main headings.</p>
+
+      <blockquote>“A magazine is not a feed. It is a room.” — pull quotes and notable statements render in the serif italic voice.</blockquote>
+
+      <hr/>
+
+      <h2>Questions?</h2>
+      <p>If anything on this page needs clarifying, write to us at <a href="mailto:hello@wotknotmag.com">hello@wotknotmag.com</a> or visit the <a href="contact.html">contact page</a>.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- ════════ SHARED FOOTER ════════ -->
+<footer id="subscribe" class="footer">
+  <div class="footer__head">
+    <h2>Receive every <em>dispatch</em>.<br/>Four times a year.</h2>
+    <form class="footer__form" onsubmit="event.preventDefault();">
+      <input type="email" placeholder="your@email — for the dispatch" aria-label="Email address">
+      <button type="submit">Subscribe →</button>
+    </form>
+  </div>
+  <div class="footer__cols">
+    <div>
+      <h4>The Magazine</h4>
+      <p class="blurb">A celebration of the four pillars that shape culture and inspire everyday living: Music, Art, Fashion, Lifestyle.</p>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="archive.html">Magazine</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="page.html">Privacy Policy</a></li>
+        <li><a href="page.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener">YouTube ↗</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div>© <span data-year>2026</span> WOTKNOT Magazine</div>
+    <div class="center">Printed quietly · Lagos / London / Houston</div>
+    <div class="right">Music · Art · Fashion · Lifestyle</div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">WOTKNOT</div>
+</footer>
+
+<!-- ════════ SOCIAL FAB ════════ -->
+<div class="social-fab" data-social-fab>
+  <button class="social-fab__btn" data-social-toggle aria-label="Show socials" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <ul class="social-fab__list">
+    <li><a href="https://www.instagram.com/wotknotmag/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/@wotknotmag" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4v9.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.5 2.5 2 4 4.5 4.2"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M7.5 10c3-.8 6-.5 8.5 1M8 13c2.4-.6 4.8-.3 6.8 1M8.5 15.6c1.8-.4 3.6-.2 5.2.8"/></svg>
+    </a></li>
+  </ul>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
